@@ -3,6 +3,18 @@
 Letters fall from the top of the VGA screen. Slide the basket to catch the letters of the target word
 **in order**. Wrong letter = lose a life. Finish 5 words before the 90 s timer ends to win.
 
+## Play on Mac
+
+From the project folder, run `python3 sim/play.py`. The preview uses Python with Tk and
+Icarus Verilog (`iverilog` and `vvp`).
+
+- **Enter** or **Space** starts the game and returns to the title from the end screen.
+- **Left / Right** or **A / D** moves the basket. Hold a key to keep moving.
+- **R** resets the game. **1 / 2 / 3** selects Easy, Medium, or Hard.
+
+The preview runs `game_logic.v` and the display ROMs at 60 game updates per second. It draws
+the screen in a desktop window and advances the random generator at the preview's clock rate.
+
 ## Vivado setup
 1. New RTL project, part for the Nexys A7 (XC7A100T-1CSG324C, or A7-50T: XC7A50T-1CSG324C).
 2. Add design sources: everything in `src/`. Set **spell_drop_top** as top.
@@ -51,5 +63,5 @@ Fall speed also rises by 1 px/frame for each completed word.
 - Chance of a needed letter spawning: the `rnd[7:5] < 3'd4` test (50%); after 2 distractors in a row the next letter is always the needed one.
 
 ## Status
-Written but not yet run on hardware. The testbenches are untested too.
+Both automated testbenches pass under Icarus Verilog. Hardware testing is pending.
 # ee354realproj
