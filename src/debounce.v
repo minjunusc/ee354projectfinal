@@ -1,4 +1,3 @@
-// Synchronizer + debouncer. `level` is the debounced input, `pulse` is high for one clock on a rising edge.
 module debounce #(parameter N = 20)   // N=20 -> about 10 ms at 100 MHz
 (
   input  clk,

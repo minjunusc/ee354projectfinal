@@ -1,5 +1,3 @@
-// Auto-generated 8x8 font ROM, letters A-Z. Address = {code[4:0], row[2:0]}.
-// Bit 7 of each byte is the leftmost pixel. Glyph is 5x7, placed at columns 1-5, rows 0-6.
 module font_rom(input [4:0] code, input [2:0] row, output reg [7:0] bits);
   always @(*) begin
     case ({code, row})

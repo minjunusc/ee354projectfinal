@@ -1,5 +1,3 @@
-// Time-multiplexed 8-digit seven-segment driver. Each digit is a 4-bit BCD/hex nibble.
-// digits[31:28] is the leftmost digit (An7), digits[3:0] the rightmost (An0). Outputs are active low.
 module ssd_driver(
   input  clk,
   input  [31:0] digits,

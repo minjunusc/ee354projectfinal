@@ -1,5 +1,3 @@
-// Spell Drop game FSM and datapath.
-// All gameplay updates happen on `frame_tick` (about 60 Hz). Letters fall one at a time.
 module game_logic #(
   parameter [2:0] TARGET_WORDS  = 3'd5,
   parameter [6:0] START_SECONDS = 7'd90

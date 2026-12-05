@@ -1,5 +1,3 @@
-// Auto-generated screen text. Address = {kind[1:0], line, slot[3:0]}. kind: 0=start 1=win 2=game over.
-// Code 31 = blank.
 module msg_rom(input [1:0] kind, input line, input [3:0] slot, output reg [4:0] code);
   always @(*) begin
     case ({kind, line, slot})

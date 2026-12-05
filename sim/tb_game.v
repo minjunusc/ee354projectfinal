@@ -1,5 +1,4 @@
 `timescale 1ns/1ps
-// Game-logic testbench: frame_tick is forced every 20 clocks so whole games run in a fraction of a second.
 // Test 1: a perfect player wins.   Test 2: an idle player on Easy runs out of time (the parked basket may still catch a few letters).
 // Test 3: a player who chases wrong letters runs out of lives.
 module tb_game;
@@ -30,7 +29,6 @@ module tb_game;
     frame_tick <= ((tcnt % 20) == 19);
   end
 
-  // player: mode 0 = idle, 1 = catch only needed letters, 2 = chase wrong letters
   integer mode = 0;
   wire correct = (l_code == needed);
   wire [9:0] lc = l_x + 10'd16;

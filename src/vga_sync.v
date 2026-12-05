@@ -1,5 +1,3 @@
-// 640x480 @ ~60 Hz VGA timing from the 100 MHz clock (pixel rate 25 MHz via a clock enable).
-// hcount/vcount are the pixel coordinates; they change once every 4 clocks.
 module vga_sync(
   input  clk,
   output reg [9:0] hcount = 0,

@@ -1,4 +1,4 @@
-// Auto-generated word list: 16 words, 3-5 letters. Blank positions return 31.
+
 module word_rom(input [3:0] idx, input [2:0] pos, output reg [4:0] code, output reg [2:0] len);
   always @(*) begin
     case (idx)

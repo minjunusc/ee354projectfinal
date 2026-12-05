@@ -1,5 +1,3 @@
-// Pixel renderer. A 3-stage pipeline (clocked at 100 MHz, so the whole pipeline fits inside one
-// 25 MHz pixel period) keeps each stage short. hsync/vsync/video_on are delayed to match.
 module vga_render(
   input  clk,
   input  [9:0] px, py,
@@ -31,7 +29,7 @@ module vga_render(
   wire [4:0] m_code;
   msg_rom u_msg(.kind(kind), .line(line2), .slot(txo[8:5]), .code(m_code));
 
-  // Target word boxes: 5 slots, stride 64 px, 32x32 glyphs, x from 32, y from 24
+  // Target word boxes
   wire [9:0] wrel = px - 10'd32;
   wire [2:0] wi   = wrel[8:6];
   wire w_in = hud && (py >= 10'd24) && (py < 10'd56) && (px >= 10'd32) && (px < 10'd352) && !wrel[5];
@@ -45,7 +43,6 @@ module vga_render(
   wire [9:0] ldy = py - l_y;
   wire l_in = l_active && (px >= l_x) && (px < l_x + 10'd32) && (py >= l_y) && (py < l_y + 10'd32);
 
-  // Time bar (2 px per second) and lives squares, top right
   wire [9:0] fillw = {2'b00, sec, 1'b0};
 
   reg s1_von, s1_hs, s1_vs;
